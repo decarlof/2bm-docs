@@ -210,3 +210,61 @@ Compatible memory modules for Supermicro SYS-521E-WR (*):
 +-------------+------------+-----------------------+------------------------------------------------------+
 | DDR5-5600   | 128 GB     | MEM-DR512L-CL02-ER56  | 128GB DDR5-5600 2Rx4 (32Gb) ECC RDIMM, HF, RoHS      |
 +-------------+------------+-----------------------+------------------------------------------------------+
+
+Visualization and reconstruction
+================================
+
+.. _tomvis label: https://anl.box.com/s/y6z6rlvh464xyzfi8dqkhnt1zns83k05
+.. _tomrec label: https://anl.box.com/s/kpbuvmqr4y0a3lkw2dc29k8elblni9zr
+.. _z8g5 parts: https://anl.box.com/s/kjwvu33quk5hxmd1ao11guewtihs7nv0
+.. _z8g5 quote: https://anl.box.com/s/oryyp9y40vs82vv10tqm1qyvppmdboo7
+.. _z8g5 po: https://anl.box.com/s/alttbczz2crduq7np7k8uwd4wj0wjh87
+
+Two HP Z8 G5 tower workstations installed at 2-BM-B, one dedicated to
+data visualization (``tomvis``) and one to tomographic reconstruction
+(``tomrec``):
+
++-----------+------------+------------------+---------------+------------------+------------------+------------------+------------------+
+| Station   | Name       | Model            | Product No.   | Serial No.       | Part list        | Quote            | PO               |
++-----------+------------+------------------+---------------+------------------+------------------+------------------+------------------+
+| 2-BM-B    | tomvis     | HP Z8 G5 Tower   | E4LP0UC#ABA   | `tomvis label`_  | `z8g5 parts`_    | `z8g5 quote`_    | `z8g5 po`_       |
++-----------+------------+------------------+---------------+------------------+------------------+------------------+------------------+
+| 2-BM-B    | tomrec     | HP Z8 G5 Tower   | E4LP0UC#ABA   | `tomrec label`_  | `z8g5 parts`_    | `z8g5 quote`_    | `z8g5 po`_       |
++-----------+------------+------------------+---------------+------------------+------------------+------------------+------------------+
+
+Both machines were quoted by MNJ Technologies as product ``MNJ21734957``
+on quote ``S001820934`` (2026-07-24) and purchased as two units on
+Argonne purchase order ``C1057538`` (2026-09-11, contract ``0I-60068``).
+They are built to the same HP configuration ID ``55930817``, so the
+visualization and reconstruction split is a matter of role, not of
+hardware.
+
++-------------------------+---------------------------------------------------------------+
+| Component               | Description                                                   |
++=========================+===============================================================+
+| Base unit               | HP Z8 TWR Base Unit G5, 1450 W 100 V/20 A (``4Y2D1AV``)       |
++-------------------------+---------------------------------------------------------------+
+| Processor               | Intel Xeon 6548Y+ vPro Enterprise, 4.10 GHz, 60 MB,           |
+|                         | 32 cores, 250 W (``9Z6X3AV``)                                 |
++-------------------------+---------------------------------------------------------------+
+| Memory                  | 64 GB (2 × 32 GB) DDR5-5600 ECC registered DIMM               |
+|                         | (``A02V0AV``)                                                 |
++-------------------------+---------------------------------------------------------------+
+| Graphics                | NVIDIA T400E 4 GB, 4 × mDP (``A4KM0AV``)                      |
++-------------------------+---------------------------------------------------------------+
+| M.2 storage             | 2 × HP Z Turbo 2 TB PCIe-4x4 2280 TLC M.2 SSD                 |
+|                         | (``3F2Z8AV``, ``3F2Z4AV``); OS loaded to M.2 (``3F4K4AV``)    |
++-------------------------+---------------------------------------------------------------+
+| Disk storage            | 2 × 12 TB 7200 RPM SATA-6G 3.5 in enterprise HDD              |
+|                         | (``5B0S0AV``, ``5B0S1AV``)                                    |
++-------------------------+---------------------------------------------------------------+
+| Operating system        | Windows 11 Pro 64 for Workstations (``4X3S8AV``)              |
++-------------------------+---------------------------------------------------------------+
+| Warranty                | 1/1/1 material/labor/onsite (``6Z327AV``) plus HP 3-year      |
+|                         | onsite with DMR HE workstation support (``U61CFE``)           |
++-------------------------+---------------------------------------------------------------+
+
+The stock NVIDIA T400E is a 4 GB display adapter, not a compute card:
+``tomrec`` relies on its 32 Xeon cores for CPU-based reconstruction, and
+GPU-accelerated reconstruction should be run on the tomo1–6 cluster
+nodes described under `Data analysis`_ above.
